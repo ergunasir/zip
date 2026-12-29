@@ -39,7 +39,7 @@ test("upload endpoint rejects non-ZIP file names", async () => {
   assert.match((await response.json()).error, /Yalnızca/);
 });
 
-test("upload endpoint requires GitHub configuration", async () => {
+test("upload endpoint requires a GitHub token", async () => {
   const response = await worker.fetch(
     new Request("https://example.com/api/upload", {
       method: "POST",
@@ -90,7 +90,6 @@ test("upload endpoint streams a valid ZIP to GitHub as base64", async () => {
       }),
       {
         GITHUB_TOKEN: "test-token",
-        GITHUB_REPOSITORY: "ergunasir/zip",
         GITHUB_BRANCH: "main",
       },
     );

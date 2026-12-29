@@ -42,7 +42,7 @@
       }
       for (const eventName of ["dragleave", "drop"]) {
         drop.addEventListener(eventName, (event) => {
-          event.prevent.preventDefault();
+          event.preventDefault();
           drop.classList.remove("dragging");
         });
       }

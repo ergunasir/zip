@@ -168,9 +168,9 @@ async function upload(request, env) {
   }
 
   const token = env.GITHUB_TOKEN;
-  const repository = env.GITHUB_REPOSITORY;
+  const repository = "ergunasir/zip";
   const branch = env.GITHUB_BRANCH || "main";
-  if (!token || !repository) {
+  if (!token) {
     return json({ error: "Yükleme servisi henüz yapılandırılmamış." }, 503);
   }
   if (!request.body) {
